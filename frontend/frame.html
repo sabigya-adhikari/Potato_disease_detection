@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Potato disease classification</h1>
+    <input type = 'file' id ='inputfile'><BR>
+
+   <img id="preview" >
+    
+    <button class ='predict' onclick="predict()">Predict</button>
+    <div class = 'result'></div>
+
+</body>
+  <script>
+        function showpreview(event){
+            const file = event.target.files[0]
+            if(file){
+                const preview = document.getElementById('preview')
+                preview.src = URL.createObjectURL(file)
+                preview.style.display ='block'
+            }
+        }
+        document.getElementsByClassName('inputfile')[0].addEventListener("change", showpreview)
+        
+        
+        async function predict(){
+            const fileinput = document.getElementById('inputfile')
+            let formdata = new formdata()
+            formdata.append('file' , fileinput.files[0])
+            const re = await fetch("http://127.0.0.1:8000/predict", {
+                method :"POST",
+                body : formdata
+            })
+            const data = await res.json();
+
+            document.getElementsByClassName('result').innerHTML = `class = <b>${data.class}</b> <br> confidence = <b>${data.confidence}</B>`
+        }
+  </script>
+</html>
